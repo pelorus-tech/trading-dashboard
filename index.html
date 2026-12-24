@@ -620,7 +620,7 @@ function renderOpps() {
   if (list.length) { el.innerHTML = list.map(oppHtml).join(""); return; }
   const k = C.counts || {};
   el.innerHTML = C.status === "awaiting_credentials"
-    ? `<div class="empty"><strong>DESK NOT LIVE YET</strong>No marketplace has been scanned, so there is nothing to recommend.<br>It starts once the eBay API keys are added.</div>`
+    ? `<div class="empty"><strong>DESK NOT LIVE YET</strong>No marketplace has been searched, so there is nothing to recommend.<br>The first daily search fills this in.</div>`
     : C.status === "error"
     ? `<div class="empty"><strong>LAST SCAN FAILED</strong>${esc(C.status_note)}</div>`
     : all.length
@@ -641,8 +641,8 @@ function renderCards() {
   document.getElementById("cd-fx").textContent = C.fx ? `USD/SGD ${Number(C.fx.USD_SGD).toFixed(4)} · ${C.fx.date || ""}` : "USD/SGD NOT FETCHED YET";
   MAST.cards.clock = C.status === "awaiting_credentials" ? "AWAITING FIRST SCAN" : C.last_run ? "SCAN " + C.last_run.slice(0, 16).replace("T", " ") + " UTC" : "";
   if (!document.getElementById("view-cards").hidden) document.getElementById("clock").textContent = MAST.cards.clock;
-  document.getElementById("cd-note").textContent = C.status === "ok" ? "" : (C.status_note || "").toUpperCase();
-  const st = { ok: "LIVE", no_credentials: "NO API KEYS", error: "ERROR", not_automated: "MANUAL ONLY" };
+  document.getElementById("cd-note").textContent = (C.status_note || "").toUpperCase();
+  const st = { ok: "LIVE", no_credentials: "NOT CONNECTED", error: "ERROR", not_automated: "NO SEARCH YET" };
   document.getElementById("cd-sources").innerHTML = (C.sources || []).map(s =>
     `<span style="color:${s.status === "ok" ? "var(--green)" : s.status === "error" ? "var(--red)" : "var(--amber)"};">●</span> ${esc(s.name).toUpperCase()} · ${st[s.status] || esc(s.status).toUpperCase()}${s.listings ? ` · ${num(s.listings)} LISTINGS` : ""}<br><span style="color:var(--faint);">${esc(s.mode).toUpperCase()}</span>`).join("<br>")
     + (C.status === "ok" ? `<br>${num(k.scanned || 0)} SCANNED · ${num(k.matched || 0)} MATCHED · ${num(k.priced || 0)} PRICED · ${num(k.failed_recheck || 0)} FAILED RE-CHECK` : "");

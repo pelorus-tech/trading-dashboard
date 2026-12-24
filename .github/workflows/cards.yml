@@ -7,6 +7,13 @@ on:
   schedule:
     - cron: "17 22 * * *"   # daily, 06:17 Singapore time
   workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - "cards/manual_listings.json"
+      - "cards/profiles.json"
+      - "cards/watchlist.json"
+      - "cards/config.json"
 
 permissions:
   contents: write

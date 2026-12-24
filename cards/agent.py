@@ -628,7 +628,11 @@ def run(env=None, now=None, ebay=None, fx="fetch", root=ROOT, report_path=REPORT
     cfg = load(root / "config.json")
     wl = load(root / "watchlist.json")
     profiles = load(root / "profiles.json", {"profiles": []}).get("profiles", [])
-    manual = load(root / "manual_listings.json", {"listings": []}).get("listings", [])
+    manual_doc = load(root / "manual_listings.json", {"listings": []})
+    manual = manual_doc.get("listings", [])
+    analyst = manual_doc.get("analyst") or {}
+    last_pass = parse_dt(analyst.get("last_pass"))
+    analyst_fresh = bool(last_pass and (now - last_pass) <= timedelta(hours=36))
     db = load(root / "db.json", {"listings": {}, "recommendations": [], "auction_results": [], "runs": []})
     fx = fetch_fx() if fx == "fetch" else fx
     targets = sorted([t for t in wl["targets"] if t.get("enabled", True)], key=lambda t: t.get("priority", 9))
@@ -641,10 +645,13 @@ def run(env=None, now=None, ebay=None, fx="fetch", root=ROOT, report_path=REPORT
     status, note = "ok", ""
     ebay_src = {"name": "eBay", "mode": "Browse API (official)", "status": "ok", "detail": "", "listings": 0}
     if not ebay:
-        status = "awaiting_credentials"
-        note = ("eBay API keys are not configured, so nothing has been scanned. "
-                "No recommendations exist until the first live scan.")
-        ebay_src.update(status="no_credentials", detail="Add EBAY_CLIENT_ID and EBAY_CLIENT_SECRET as repository secrets.")
+        if analyst_fresh:
+            note = "eBay is not connected, so this report covers Fanatics Collect only."
+        else:
+            status = "awaiting_credentials"
+            note = ("No marketplace has been searched yet, so nothing has been scanned. "
+                    "No recommendations exist until the first search.")
+        ebay_src.update(status="no_credentials", detail="Optional: add EBAY_CLIENT_ID and EBAY_CLIENT_SECRET as repository secrets.")
     elif not ebay.token():
         status, note = "error", "eBay rejected the API keys; nothing was scanned."
         ebay_src.update(status="error", detail=ebay.last_error or "token request failed")
@@ -683,7 +690,7 @@ def run(env=None, now=None, ebay=None, fx="fetch", root=ROOT, report_path=REPORT
     for m in manual:
         v, end = parse_dt(m.get("verified_at")), parse_dt(m.get("end_time"))
         t = by_id.get(m.get("target"))
-        if not (v and t and (now - v) <= timedelta(hours=24) and (not end or end > now)
+        if not (v and t and (now - v) <= timedelta(hours=30) and (not end or end > now)
                 and str(m.get("url", "")).startswith("https://") and m.get("price")):
             stale_manual += 1
             continue
@@ -700,9 +707,11 @@ def run(env=None, now=None, ebay=None, fx="fetch", root=ROOT, report_path=REPORT
             "kinds": match_target(m.get("title", ""), t) or ["analyst-confirmed"],
             "ident": identify(m.get("title", "")), "seen_at": iso(now),
             "verified_by": "analyst pass (browser)", "verified_at": m["verified_at"]}
-    fan_src = {"name": "Fanatics Collect", "mode": "analyst pass (no public API)",
-               "status": "ok" if any(k.startswith("fanatics:") for k in listings) else "not_automated",
-               "detail": "Listings are added by the analyst pass via manual_listings.json and expire after 24 hours.",
+    fan_src = {"name": "Fanatics Collect", "mode": "daily browser search",
+               "status": "ok" if analyst_fresh else "not_automated",
+               "detail": (f"Last search {analyst.get('last_pass')}; {analyst.get('searches', 0)} searches. "
+                          + str(analyst.get("note", ""))).strip() if analyst_fresh else
+                         "Listings come from the daily browser search and expire after 30 hours.",
                "listings": sum(1 for k in listings if k.startswith("fanatics:"))}
 
     events = update_db(db, listings, now, cfg)
@@ -780,7 +789,7 @@ def run(env=None, now=None, ebay=None, fx="fetch", root=ROOT, report_path=REPORT
         if len(queue) >= cfg["scan"]["needs_comps_shown"]:
             break
 
-    counts = {"scanned": len(scanned), "matched": len(listings), "rejected": rejected, "priced": priced,
+    counts = {"scanned": len(scanned) + int(analyst.get("results_seen", 0) if analyst_fresh else 0), "matched": len(listings), "rejected": rejected, "priced": priced,
               "unpriced": len(unpriced), "failed_recheck": dropped, "profiles": len(profiles),
               "new_today": sum(1 for l in listings.values() if l.get("new")),
               **{k: sum(1 for o in opps if o["class"] == k) for k in "ABCD"}}

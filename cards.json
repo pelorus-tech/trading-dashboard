@@ -1,21 +1,21 @@
 {
  "schema": 1,
- "last_run": "2026-12-24T08:25:05Z",
+ "last_run": "2026-12-24T08:49:02Z",
  "status": "awaiting_credentials",
- "status_note": "eBay API keys are not configured, so nothing has been scanned. No recommendations exist until the first live scan.",
+ "status_note": "No marketplace has been searched yet, so nothing has been scanned. No recommendations exist until the first search.",
  "sources": [
   {
    "name": "eBay",
    "mode": "Browse API (official)",
    "status": "no_credentials",
-   "detail": "Add EBAY_CLIENT_ID and EBAY_CLIENT_SECRET as repository secrets.",
+   "detail": "Optional: add EBAY_CLIENT_ID and EBAY_CLIENT_SECRET as repository secrets.",
    "listings": 0
   },
   {
    "name": "Fanatics Collect",
-   "mode": "analyst pass (no public API)",
+   "mode": "daily browser search",
    "status": "not_automated",
-   "detail": "Listings are added by the analyst pass via manual_listings.json and expire after 24 hours.",
+   "detail": "Listings come from the daily browser search and expire after 30 hours.",
    "listings": 0
   }
  ],
