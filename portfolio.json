@@ -1,30 +1,10 @@
 {
-  "cash": 0.017584693230077164,
+  "cash": 696.1769353759549,
   "positions": {
-    "XOM": {
-      "shares": 1.264103,
-      "entry": 152.63,
-      "stop": 147.61
-    },
     "AAPL": {
       "shares": 0.607026,
       "entry": 311.0,
       "stop": 295.1
-    },
-    "PBR-A": {
-      "shares": 11.591503,
-      "entry": 16.280000686645508,
-      "stop": 15.7
-    },
-    "PBR": {
-      "shares": 10.159378,
-      "entry": 18.235000610351562,
-      "stop": 17.54
-    },
-    "BTC-USD": {
-      "shares": 0.002117,
-      "entry": 82367.3984375,
-      "stop": 79059.11
     }
   },
   "history": [
@@ -153,67 +133,120 @@
       "shares": 0.002117,
       "price": 82367.3984375,
       "fee": 0.17
+    },
+    {
+      "ts": "2026-10-29T21:01:47.596379",
+      "action": "SELL",
+      "ticker": "BTC-USD",
+      "shares": 0.002117,
+      "price": 78885.796875,
+      "fee": 0.17,
+      "pnl": -7.54
+    },
+    {
+      "ts": "2026-10-30T15:00:19.118519",
+      "action": "BUY",
+      "ticker": "BTC-USD",
+      "shares": 0.002161,
+      "price": 77115.71875,
+      "fee": 0.17
+    },
+    {
+      "ts": "2026-11-09T06:07:54.758535",
+      "action": "SELL",
+      "ticker": "BTC-USD",
+      "shares": 0.002161,
+      "price": 74536.96875,
+      "fee": 0.16,
+      "pnl": -5.73
+    },
+    {
+      "ts": "2026-11-16T18:22:17.452997",
+      "action": "SELL",
+      "ticker": "PBR-A",
+      "shares": 11.591503,
+      "price": 15.125,
+      "fee": 0.18,
+      "pnl": -13.56
+    },
+    {
+      "ts": "2026-11-16T18:22:17.456690",
+      "action": "SELL",
+      "ticker": "PBR",
+      "shares": 10.159378,
+      "price": 17.259899139404297,
+      "fee": 0.18,
+      "pnl": -10.08
+    },
+    {
+      "ts": "2026-12-16T15:17:50.104327",
+      "action": "SELL",
+      "ticker": "XOM",
+      "shares": 1.264103,
+      "price": 146.4199981689453,
+      "fee": 0.19,
+      "pnl": -8.04
     }
   ],
   "watchlist": {
     "AAPL": {
-      "last_price": 345.395,
-      "conviction": 65.7,
-      "note": "Excellent ROE 149% (moat signal); Moderate debt (D/E 0.78); Strong margins 28%"
+      "last_price": 342.35,
+      "conviction": 59.0,
+      "note": "Excellent ROE 142% (moat signal); Moderate debt (D/E 0.84); Strong margins 28%"
     },
     "MSFT": {
-      "last_price": 528.18,
+      "last_price": 458.88,
       "conviction": 57.8,
-      "note": "Excellent ROE 34% (moat signal); Conservative debt (D/E 0.29); Strong margins 40%"
+      "note": "Excellent ROE 34% (moat signal); Conservative debt (D/E 0.28); Strong margins 41%"
     },
     "NVDA": {
-      "last_price": 217.78,
-      "conviction": 57.8,
-      "note": "Excellent ROE 117% (moat signal); Conservative debt (D/E 0.17); Strong margins 64%"
+      "last_price": 139.815,
+      "conviction": 44.2,
+      "note": "Excellent ROE 117% (moat signal); Conservative debt (D/E 0.15); Strong margins 63%"
     },
     "XOM": {
-      "last_price": 182.1,
-      "conviction": 61.9,
-      "note": "Decent ROE 13%; Conservative debt (D/E 0.16); Okay margins 9%"
+      "last_price": 159.01,
+      "conviction": 70.3,
+      "note": "Decent ROE 16%; Conservative debt (D/E 0.13); Okay margins 10%"
     },
     "SLV": {
-      "last_price": 48.42,
-      "conviction": 50.0,
-      "note": "Not an operating business \u2014 value framework doesn't apply (quant signals only); Downtrend: price < 50d < 200d MA; Strong 12-1 momentum +28%"
+      "last_price": 37.815,
+      "conviction": 25.0,
+      "note": "Not an operating business \u2014 value framework doesn't apply (quant signals only); Downtrend: price < 50d < 200d MA; Negative momentum -38%"
     },
     "GLD": {
-      "last_price": 370.57,
-      "conviction": 40.0,
-      "note": "Not an operating business \u2014 value framework doesn't apply (quant signals only); Downtrend: price < 50d < 200d MA; Mild positive momentum +5%"
+      "last_price": 331.35,
+      "conviction": 25.0,
+      "note": "Not an operating business \u2014 value framework doesn't apply (quant signals only); Downtrend: price < 50d < 200d MA; Negative momentum -18%"
     },
     "USO": {
-      "last_price": 167.58,
-      "conviction": 70.0,
-      "note": "Not an operating business \u2014 value framework doesn't apply (quant signals only); Uptrend: price > 50d > 200d MA; Strong 12-1 momentum +104%"
+      "last_price": 137.61,
+      "conviction": 65.0,
+      "note": "Not an operating business \u2014 value framework doesn't apply (quant signals only); Mixed trend (MAs crossed); Strong 12-1 momentum +91%"
     },
     "BTC-USD": {
-      "last_price": 80565.5234,
-      "conviction": 65.0,
-      "note": "Not an operating business \u2014 value framework doesn't apply (quant signals only); Mixed trend (MAs crossed); Strong 12-1 momentum +22%"
+      "last_price": 47900.0312,
+      "conviction": 25.0,
+      "note": "Not an operating business \u2014 value framework doesn't apply (quant signals only); Downtrend: price < 50d < 200d MA; Negative momentum -41%"
     },
     "PBR-A": {
-      "last_price": 19.61,
-      "conviction": 81.0,
-      "note": "Excellent ROE 30% (moat signal); Moderate debt (D/E 0.76); Strong margins 24%"
+      "last_price": 14.495,
+      "conviction": 74.2,
+      "note": "Excellent ROE 30% (moat signal); Moderate debt (D/E 0.72); Strong margins 24%"
     },
     "PBR": {
-      "last_price": 22.145,
-      "conviction": 87.7,
-      "note": "Excellent ROE 30% (moat signal); Moderate debt (D/E 0.76); Strong margins 24%"
+      "last_price": 16.2901,
+      "conviction": 81.0,
+      "note": "Excellent ROE 30% (moat signal); Moderate debt (D/E 0.72); Strong margins 24%"
     },
     "FIS": {
-      "last_price": 35.59,
+      "last_price": 24.58,
       "conviction": 59.7,
-      "note": "Excellent ROE 22% (moat signal); High leverage (D/E 1.33) \u2014 Buffett red flag; Strong margins 28%"
+      "note": "Excellent ROE 23% (moat signal); High leverage (D/E 1.28) \u2014 Buffett red flag; Strong margins 27%"
     },
     "BBD": {
-      "last_price": 2.77,
-      "conviction": 56.8,
+      "last_price": 2.465,
+      "conviction": 38.8,
       "note": "Decent ROE 14%; Strong margins 27%; Revenue growing 12%/yr"
     },
     "INTR": {
@@ -232,9 +265,9 @@
       "note": "Excellent ROE 21% (moat signal); Strong margins 33%; Revenue growing 18%/yr"
     },
     "APA": {
-      "last_price": 41.44,
-      "conviction": 86.5,
-      "note": "Excellent ROE 27% (moat signal); Conservative debt (D/E 0.49); Strong margins 20%"
+      "last_price": 45.3,
+      "conviction": 84.2,
+      "note": "Excellent ROE 33% (moat signal); Conservative debt (D/E 0.42); Strong margins 23%"
     },
     "SYF": {
       "last_price": 73.52,
@@ -242,23 +275,23 @@
       "note": "Excellent ROE 21% (moat signal); Strong margins 36%; Modest growth 1%"
     },
     "HMY": {
-      "last_price": 16.81,
-      "conviction": 84.2,
+      "last_price": 17.115,
+      "conviction": 79.8,
       "note": "Excellent ROE 48% (moat signal); Conservative debt (D/E 0.13); Strong margins 30%"
     },
     "GAP": {
-      "last_price": 22.03,
-      "conviction": 44.0,
+      "last_price": 19.885,
+      "conviction": 46.4,
       "note": "Excellent ROE 34% (moat signal); High leverage (D/E 1.45) \u2014 Buffett red flag; Okay margins 8%"
     },
     "TAL": {
-      "last_price": 10.445,
-      "conviction": 77.5,
-      "note": "Excellent ROE 24% (moat signal); Conservative debt (D/E 0.10); Strong margins 28%"
+      "last_price": 10.11,
+      "conviction": 79.4,
+      "note": "Decent ROE 19%; Conservative debt (D/E 0.10); Strong margins 22%"
     },
     "FRO": {
-      "last_price": 52.83,
-      "conviction": 65.7,
+      "last_price": 45.7,
+      "conviction": 63.2,
       "note": "Excellent ROE 54% (moat signal); Moderate debt (D/E 0.77); Strong margins 55%"
     },
     "AEO": {
@@ -277,17 +310,22 @@
       "note": "Decent ROE 16%; High leverage (D/E 1.03) \u2014 Buffett red flag; Thin/negative margins 3%"
     },
     "AA": {
-      "last_price": 37.914,
-      "conviction": 70.9,
+      "last_price": 39.7206,
+      "conviction": 66.4,
       "note": "Excellent ROE 21% (moat signal); Moderate debt (D/E 0.58); Okay margins 11%"
     },
     "FSM": {
       "last_price": 9.2508,
       "conviction": 88.8,
       "note": "Excellent ROE 24% (moat signal); Conservative debt (D/E 0.13); Strong margins 32%"
+    },
+    "KGC": {
+      "last_price": 19.83,
+      "conviction": 62.7,
+      "note": "Excellent ROE 35% (moat signal); Conservative debt (D/E 0.07); Strong margins 38%"
     }
   },
-  "run_date": "2026-10-28 15:03 UTC",
+  "run_date": "2026-12-24 08:05 UTC",
   "equity_curve": [
     {
       "d": "2026-07-31",
@@ -736,21 +774,300 @@
     },
     {
       "d": "2026-10-28",
-      "eq": 1062.72,
-      "spy": 770.37
+      "eq": 927.67,
+      "spy": 772.31
+    },
+    {
+      "d": "2026-10-29",
+      "eq": 922.54,
+      "spy": 769.36
+    },
+    {
+      "d": "2026-10-30",
+      "eq": 921.94,
+      "spy": 755.72
+    },
+    {
+      "d": "2026-10-31",
+      "eq": 922.99,
+      "spy": 755.72
+    },
+    {
+      "d": "2026-11-01",
+      "eq": 923.48,
+      "spy": 755.72
+    },
+    {
+      "d": "2026-11-02",
+      "eq": 921.7,
+      "spy": 752.1
+    },
+    {
+      "d": "2026-11-03",
+      "eq": 1022.42,
+      "spy": 753.9
+    },
+    {
+      "d": "2026-11-04",
+      "eq": 999.2,
+      "spy": 768.36
+    },
+    {
+      "d": "2026-11-05",
+      "eq": 919.39,
+      "spy": 733.0
+    },
+    {
+      "d": "2026-11-06",
+      "eq": 919.32,
+      "spy": 735.36
+    },
+    {
+      "d": "2026-11-07",
+      "eq": 919.26,
+      "spy": 735.29
+    },
+    {
+      "d": "2026-11-08",
+      "eq": 919.46,
+      "spy": 735.29
+    },
+    {
+      "d": "2026-11-09",
+      "eq": 916.64,
+      "spy": 752.69
+    },
+    {
+      "d": "2026-11-10",
+      "eq": 916.64,
+      "spy": 749.92
+    },
+    {
+      "d": "2026-11-11",
+      "eq": 916.64,
+      "spy": 759.81
+    },
+    {
+      "d": "2026-11-12",
+      "eq": 916.64,
+      "spy": 757.25
+    },
+    {
+      "d": "2026-11-13",
+      "eq": 916.64,
+      "spy": 754.37
+    },
+    {
+      "d": "2026-11-14",
+      "eq": 916.64,
+      "spy": 754.37
+    },
+    {
+      "d": "2026-11-15",
+      "eq": 916.64,
+      "spy": 754.37
+    },
+    {
+      "d": "2026-11-16",
+      "eq": 893.0,
+      "spy": 739.95
+    },
+    {
+      "d": "2026-11-17",
+      "eq": 893.0,
+      "spy": 732.44
+    },
+    {
+      "d": "2026-11-18",
+      "eq": 893.0,
+      "spy": 730.2
+    },
+    {
+      "d": "2026-11-19",
+      "eq": 893.0,
+      "spy": 715.87
+    },
+    {
+      "d": "2026-11-20",
+      "eq": 893.0,
+      "spy": 690.87
+    },
+    {
+      "d": "2026-11-21",
+      "eq": 893.0,
+      "spy": 689.81
+    },
+    {
+      "d": "2026-11-22",
+      "eq": 893.0,
+      "spy": 689.81
+    },
+    {
+      "d": "2026-11-23",
+      "eq": 893.0,
+      "spy": 689.81
+    },
+    {
+      "d": "2026-11-24",
+      "eq": 893.0,
+      "spy": 718.78
+    },
+    {
+      "d": "2026-11-25",
+      "eq": 893.0,
+      "spy": 716.7
+    },
+    {
+      "d": "2026-11-26",
+      "eq": 893.0,
+      "spy": 716.7
+    },
+    {
+      "d": "2026-11-27",
+      "eq": 893.0,
+      "spy": 728.32
+    },
+    {
+      "d": "2026-11-28",
+      "eq": 893.0,
+      "spy": 728.32
+    },
+    {
+      "d": "2026-11-29",
+      "eq": 893.0,
+      "spy": 728.32
+    },
+    {
+      "d": "2026-11-30",
+      "eq": 893.0,
+      "spy": 731.66
+    },
+    {
+      "d": "2026-12-01",
+      "eq": 930.77,
+      "spy": 738.02
+    },
+    {
+      "d": "2026-12-02",
+      "eq": 893.0,
+      "spy": 739.05
+    },
+    {
+      "d": "2026-12-03",
+      "eq": 926.12,
+      "spy": 739.81
+    },
+    {
+      "d": "2026-12-04",
+      "eq": 893.0,
+      "spy": 728.08
+    },
+    {
+      "d": "2026-12-05",
+      "eq": 893.0,
+      "spy": 728.08
+    },
+    {
+      "d": "2026-12-06",
+      "eq": 893.0,
+      "spy": 728.08
+    },
+    {
+      "d": "2026-12-07",
+      "eq": 893.0,
+      "spy": 721.14
+    },
+    {
+      "d": "2026-12-08",
+      "eq": 893.0,
+      "spy": 724.36
+    },
+    {
+      "d": "2026-12-09",
+      "eq": 893.0,
+      "spy": 724.36
+    },
+    {
+      "d": "2026-12-10",
+      "eq": 922.58,
+      "spy": 706.56
+    },
+    {
+      "d": "2026-12-11",
+      "eq": 893.0,
+      "spy": 703.5
+    },
+    {
+      "d": "2026-12-12",
+      "eq": 893.0,
+      "spy": 705.29
+    },
+    {
+      "d": "2026-12-13",
+      "eq": 893.0,
+      "spy": 705.29
+    },
+    {
+      "d": "2026-12-14",
+      "eq": 893.0,
+      "spy": 705.29
+    },
+    {
+      "d": "2026-12-15",
+      "eq": 893.0,
+      "spy": 697.43
+    },
+    {
+      "d": "2026-12-16",
+      "eq": 884.96,
+      "spy": 696.15
+    },
+    {
+      "d": "2026-12-17",
+      "eq": 884.96,
+      "spy": 719.14
+    },
+    {
+      "d": "2026-12-18",
+      "eq": 884.96,
+      "spy": 727.39
+    },
+    {
+      "d": "2026-12-19",
+      "eq": 884.96,
+      "spy": 727.39
+    },
+    {
+      "d": "2026-12-20",
+      "eq": 884.96,
+      "spy": 727.39
+    },
+    {
+      "d": "2026-12-21",
+      "eq": 884.96,
+      "spy": 731.48
+    },
+    {
+      "d": "2026-12-22",
+      "eq": 903.76,
+      "spy": 727.84
+    },
+    {
+      "d": "2026-12-23",
+      "eq": 903.99,
+      "spy": 733.24
+    },
+    {
+      "d": "2026-12-24",
+      "eq": 884.96,
+      "spy": 734.44
     }
   ],
   "peak_equity": 1153.87,
   "exposure": {
-    "energy": 0.6422,
-    "tech": 0.1973,
-    "crypto": 0.1605
+    "tech": 0.2133
   },
-  "drawdown": 0.079,
-  "discovered": {
-    "FIS": "Screened: ROE 22%, P/E 5.5, D/E 1.33",
-    "BBD": "Screened: ROE 14%, P/E 6.2, D/E n/a",
-    "GAP": "Screened: ROE 34%, P/E 6.6, D/E 1.45"
-  },
-  "last_run": "2026-10-28T15:03:04.154590+00:00"
+  "drawdown": 0.233,
+  "discovered": {},
+  "last_run": "2026-12-24T08:05:14.158413+00:00"
 }
