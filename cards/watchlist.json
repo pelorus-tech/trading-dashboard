@@ -1,0 +1,28 @@
+{
+  "_help": "Edit this file to add, remove, pause (enabled:false) or re-prioritise targets (priority 1 = highest). requirements: auto | patch_auto | rookie | certified_auto. target_price_usd (optional) raises an alert when a matching listing's all-in cost is at or below it.",
+  "categories": {
+    "F1": {"ebay_category_ids": "261328", "context": "F1"},
+    "Football": {"ebay_category_ids": "261328", "context": "soccer"},
+    "Disney": {"ebay_category_ids": "183050", "context": "Disney"},
+    "Marvel": {"ebay_category_ids": "183050", "context": "Marvel"}
+  },
+  "targets": [
+    {"id": "hamilton", "category": "F1", "name": "Lewis Hamilton", "aliases": ["lewis hamilton"], "requirements": ["auto", "patch_auto"], "priority": 1, "enabled": true},
+    {"id": "leclerc", "category": "F1", "name": "Charles Leclerc", "aliases": ["charles leclerc"], "requirements": ["auto", "patch_auto"], "priority": 1, "enabled": true},
+    {"id": "antonelli", "category": "F1", "name": "Kimi Antonelli", "aliases": ["kimi antonelli", "andrea kimi antonelli", "antonelli"], "requirements": ["auto", "patch_auto"], "priority": 1, "enabled": true},
+    {"id": "yamal", "category": "Football", "name": "Lamine Yamal", "aliases": ["lamine yamal"], "requirements": ["auto", "patch_auto", "rookie"], "priority": 1, "enabled": true},
+    {"id": "messi", "category": "Football", "name": "Lionel Messi", "aliases": ["lionel messi", "leo messi", "messi"], "requirements": ["auto", "patch_auto", "rookie"], "priority": 1, "enabled": true},
+    {"id": "ronaldo", "category": "Football", "name": "Cristiano Ronaldo", "aliases": ["cristiano ronaldo"], "requirements": ["auto", "patch_auto", "rookie"], "priority": 1, "enabled": true, "team_any": ["manchester united", "man utd", "man united", "manchester utd", "mufc"], "team_applies_to": ["auto", "patch_auto"], "note": "Autos and patch autos must be Manchester United. Rookie must be a genuine rookie-year issue, confirmed by the analyst pass, not just a seller's 'RC' claim."},
+    {"id": "beckham", "category": "Football", "name": "David Beckham", "aliases": ["david beckham"], "requirements": ["auto", "patch_auto", "rookie"], "priority": 2, "enabled": true, "team_any": ["manchester united", "man utd", "man united", "manchester utd", "mufc"], "team_applies_to": ["auto", "patch_auto"], "note": "Autos and patch autos must be Manchester United. Rookie must be a genuine rookie-year issue, confirmed by the analyst pass."},
+    {"id": "paz", "category": "Football", "name": "Nico Paz", "aliases": ["nico paz"], "requirements": ["auto", "patch_auto", "rookie"], "priority": 2, "enabled": true},
+    {"id": "lacey", "category": "Football", "name": "Shea Lacey", "aliases": ["shea lacey"], "requirements": ["auto", "patch_auto", "rookie"], "priority": 2, "enabled": true},
+    {"id": "elsa", "category": "Disney", "name": "Elsa", "aliases": ["elsa"], "context_any": ["frozen", "disney"], "requirements": ["certified_auto"], "priority": 2, "enabled": true, "queries": ["Elsa Frozen Disney (auto,autograph,autographed,signed)"]},
+    {"id": "anna", "category": "Disney", "name": "Anna", "aliases": ["anna"], "context_any": ["frozen"], "requirements": ["certified_auto"], "priority": 2, "enabled": true, "queries": ["Anna Frozen Disney (auto,autograph,autographed,signed)"]},
+    {"id": "mickey", "category": "Disney", "name": "Mickey Mouse", "aliases": ["mickey mouse"], "requirements": ["certified_auto"], "priority": 2, "enabled": true},
+    {"id": "mcqueen", "category": "Disney", "name": "Lightning McQueen", "aliases": ["lightning mcqueen"], "requirements": ["certified_auto"], "priority": 2, "enabled": true},
+    {"id": "sparrow", "category": "Disney", "name": "Jack Sparrow", "aliases": ["jack sparrow"], "requirements": ["certified_auto"], "priority": 2, "enabled": true},
+    {"id": "spiderman", "category": "Marvel", "name": "Spider-Man", "aliases": ["spider-man", "spiderman", "spider man"], "requirements": ["certified_auto"], "priority": 2, "enabled": true, "queries": ["Spider-Man Marvel (auto,autograph,autographed,signed)", "Spiderman Marvel (auto,autograph,autographed,signed)"]},
+    {"id": "ironman", "category": "Marvel", "name": "Iron Man", "aliases": ["iron man", "ironman", "iron-man"], "requirements": ["certified_auto"], "priority": 2, "enabled": true, "queries": ["Iron Man Marvel (auto,autograph,autographed,signed)", "Ironman Marvel (auto,autograph,autographed,signed)"]},
+    {"id": "thor", "category": "Marvel", "name": "Thor", "aliases": ["thor"], "context_any": ["marvel", "avengers", "mcu"], "requirements": ["certified_auto"], "priority": 2, "enabled": true, "queries": ["Thor Marvel (auto,autograph,autographed,signed)"]}
+  ]
+}

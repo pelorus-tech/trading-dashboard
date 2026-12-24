@@ -1,0 +1,330 @@
+{
+ "schema": 1,
+ "last_run": "2026-12-24T08:25:05Z",
+ "status": "awaiting_credentials",
+ "status_note": "eBay API keys are not configured, so nothing has been scanned. No recommendations exist until the first live scan.",
+ "sources": [
+  {
+   "name": "eBay",
+   "mode": "Browse API (official)",
+   "status": "no_credentials",
+   "detail": "Add EBAY_CLIENT_ID and EBAY_CLIENT_SECRET as repository secrets.",
+   "listings": 0
+  },
+  {
+   "name": "Fanatics Collect",
+   "mode": "analyst pass (no public API)",
+   "status": "not_automated",
+   "detail": "Listings are added by the analyst pass via manual_listings.json and expire after 24 hours.",
+   "listings": 0
+  }
+ ],
+ "fx": null,
+ "assumptions": {
+  "gst_pct": 0.09,
+  "fx_cost_pct": 0.03,
+  "buyer_premium": {
+   "ebay": 0.0,
+   "fanatics_auction": 0.2,
+   "fanatics_buy_now": 0.0
+  },
+  "resale": {
+   "venue": "eBay",
+   "final_value_fee_pct": 0.1325,
+   "final_value_fee_pct_above_7500": 0.0235,
+   "international_fee_pct": 0.0165,
+   "per_order_fee_usd": 0.4
+  },
+  "classes": {
+   "strong_buy_discount": 0.25,
+   "good_buy_discount": 0.1,
+   "fair_band_low": -0.05,
+   "auction_window_hours": 48
+  },
+  "comps": {
+   "min_exact": 3,
+   "primary_window_days": 90,
+   "extended_window_days": 180
+  },
+  "notes": [
+   "GST 9% applied to price plus buyer premium and seller's stated shipping, whether collected by the marketplace or at import.",
+   "Currency conversion cost 3% is an assumed card/marketplace FX spread.",
+   "Forwarder shipping, insurance and grading fees are excluded.",
+   "Resale assumes eBay: 13.25% final value fee (2.35% on the portion above US$7,500), an assumed 1.65% international fee and US$0.40 per order.",
+   "Fanatics Collect auctions carry a 20% buyer's premium; Buy Now carries none."
+  ]
+ },
+ "counts": {
+  "scanned": 0,
+  "matched": 0,
+  "rejected": 0,
+  "priced": 0,
+  "unpriced": 0,
+  "failed_recheck": 0,
+  "profiles": 0,
+  "new_today": 0,
+  "A": 0,
+  "B": 0,
+  "C": 0,
+  "D": 0
+ },
+ "opportunities": [],
+ "needs_comps": [],
+ "alerts": [],
+ "watchlist": [
+  {
+   "id": "hamilton",
+   "category": "F1",
+   "name": "Lewis Hamilton",
+   "requirements": [
+    "auto",
+    "patch_auto"
+   ],
+   "priority": 1,
+   "enabled": true,
+   "target_price_usd": null,
+   "note": null,
+   "live": 0,
+   "profiles": 0
+  },
+  {
+   "id": "leclerc",
+   "category": "F1",
+   "name": "Charles Leclerc",
+   "requirements": [
+    "auto",
+    "patch_auto"
+   ],
+   "priority": 1,
+   "enabled": true,
+   "target_price_usd": null,
+   "note": null,
+   "live": 0,
+   "profiles": 0
+  },
+  {
+   "id": "antonelli",
+   "category": "F1",
+   "name": "Kimi Antonelli",
+   "requirements": [
+    "auto",
+    "patch_auto"
+   ],
+   "priority": 1,
+   "enabled": true,
+   "target_price_usd": null,
+   "note": null,
+   "live": 0,
+   "profiles": 0
+  },
+  {
+   "id": "yamal",
+   "category": "Football",
+   "name": "Lamine Yamal",
+   "requirements": [
+    "auto",
+    "patch_auto",
+    "rookie"
+   ],
+   "priority": 1,
+   "enabled": true,
+   "target_price_usd": null,
+   "note": null,
+   "live": 0,
+   "profiles": 0
+  },
+  {
+   "id": "messi",
+   "category": "Football",
+   "name": "Lionel Messi",
+   "requirements": [
+    "auto",
+    "patch_auto",
+    "rookie"
+   ],
+   "priority": 1,
+   "enabled": true,
+   "target_price_usd": null,
+   "note": null,
+   "live": 0,
+   "profiles": 0
+  },
+  {
+   "id": "ronaldo",
+   "category": "Football",
+   "name": "Cristiano Ronaldo",
+   "requirements": [
+    "auto",
+    "patch_auto",
+    "rookie"
+   ],
+   "priority": 1,
+   "enabled": true,
+   "target_price_usd": null,
+   "note": "Autos and patch autos must be Manchester United. Rookie must be a genuine rookie-year issue, confirmed by the analyst pass, not just a seller's 'RC' claim.",
+   "live": 0,
+   "profiles": 0
+  },
+  {
+   "id": "beckham",
+   "category": "Football",
+   "name": "David Beckham",
+   "requirements": [
+    "auto",
+    "patch_auto",
+    "rookie"
+   ],
+   "priority": 2,
+   "enabled": true,
+   "target_price_usd": null,
+   "note": "Autos and patch autos must be Manchester United. Rookie must be a genuine rookie-year issue, confirmed by the analyst pass.",
+   "live": 0,
+   "profiles": 0
+  },
+  {
+   "id": "paz",
+   "category": "Football",
+   "name": "Nico Paz",
+   "requirements": [
+    "auto",
+    "patch_auto",
+    "rookie"
+   ],
+   "priority": 2,
+   "enabled": true,
+   "target_price_usd": null,
+   "note": null,
+   "live": 0,
+   "profiles": 0
+  },
+  {
+   "id": "lacey",
+   "category": "Football",
+   "name": "Shea Lacey",
+   "requirements": [
+    "auto",
+    "patch_auto",
+    "rookie"
+   ],
+   "priority": 2,
+   "enabled": true,
+   "target_price_usd": null,
+   "note": null,
+   "live": 0,
+   "profiles": 0
+  },
+  {
+   "id": "elsa",
+   "category": "Disney",
+   "name": "Elsa",
+   "requirements": [
+    "certified_auto"
+   ],
+   "priority": 2,
+   "enabled": true,
+   "target_price_usd": null,
+   "note": null,
+   "live": 0,
+   "profiles": 0
+  },
+  {
+   "id": "anna",
+   "category": "Disney",
+   "name": "Anna",
+   "requirements": [
+    "certified_auto"
+   ],
+   "priority": 2,
+   "enabled": true,
+   "target_price_usd": null,
+   "note": null,
+   "live": 0,
+   "profiles": 0
+  },
+  {
+   "id": "mickey",
+   "category": "Disney",
+   "name": "Mickey Mouse",
+   "requirements": [
+    "certified_auto"
+   ],
+   "priority": 2,
+   "enabled": true,
+   "target_price_usd": null,
+   "note": null,
+   "live": 0,
+   "profiles": 0
+  },
+  {
+   "id": "mcqueen",
+   "category": "Disney",
+   "name": "Lightning McQueen",
+   "requirements": [
+    "certified_auto"
+   ],
+   "priority": 2,
+   "enabled": true,
+   "target_price_usd": null,
+   "note": null,
+   "live": 0,
+   "profiles": 0
+  },
+  {
+   "id": "sparrow",
+   "category": "Disney",
+   "name": "Jack Sparrow",
+   "requirements": [
+    "certified_auto"
+   ],
+   "priority": 2,
+   "enabled": true,
+   "target_price_usd": null,
+   "note": null,
+   "live": 0,
+   "profiles": 0
+  },
+  {
+   "id": "spiderman",
+   "category": "Marvel",
+   "name": "Spider-Man",
+   "requirements": [
+    "certified_auto"
+   ],
+   "priority": 2,
+   "enabled": true,
+   "target_price_usd": null,
+   "note": null,
+   "live": 0,
+   "profiles": 0
+  },
+  {
+   "id": "ironman",
+   "category": "Marvel",
+   "name": "Iron Man",
+   "requirements": [
+    "certified_auto"
+   ],
+   "priority": 2,
+   "enabled": true,
+   "target_price_usd": null,
+   "note": null,
+   "live": 0,
+   "profiles": 0
+  },
+  {
+   "id": "thor",
+   "category": "Marvel",
+   "name": "Thor",
+   "requirements": [
+    "certified_auto"
+   ],
+   "priority": 2,
+   "enabled": true,
+   "target_price_usd": null,
+   "note": null,
+   "live": 0,
+   "profiles": 0
+  }
+ ],
+ "disclaimer": "Research and monitoring only. This desk never buys, bids, makes offers or contacts sellers. Fair values are estimates from past sales; nothing here guarantees appreciation."
+}

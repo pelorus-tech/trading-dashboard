@@ -1,0 +1,4 @@
+{
+  "_help": "Valuation profiles. One profile = one exact card (and grade) with verified completed sales. A listing is only priced when it matches a profile. Every comp needs a date, a sold price and a direct URL; comps without a URL are ignored. Asking prices, estimates and unverified accepted offers are not comps. See ANALYST.md.",
+  "profiles": []
+}

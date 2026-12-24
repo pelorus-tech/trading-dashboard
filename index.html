@@ -24,6 +24,49 @@
   .hair { border-top:1px dashed var(--line); margin:12px 0; }
   input[type=range] { width:100%; accent-color:var(--ink); }
   @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
+
+  /* ── Tabs ── */
+  .tabs { display:flex; gap:22px; margin-top:12px; padding:0 2px; border-bottom:1px solid var(--line); }
+  .tab { appearance:none; background:none; border:0; border-bottom:2px solid transparent; margin-bottom:-1px;
+         padding:8px 0 9px; font:inherit; font-size:11px; font-weight:600; letter-spacing:1.6px; color:var(--faint); cursor:pointer; }
+  .tab:hover { color:var(--dim); }
+  .tab[aria-selected=true] { color:var(--ink); border-bottom-color:var(--ink); }
+  .tab:focus-visible, .chip:focus-visible, .opp a:focus-visible, summary:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
+  .tab .n { font-weight:500; color:var(--faint); margin-left:5px; }
+
+  /* ── Card desk ── */
+  .badge.warn { border-color:var(--amber); color:var(--amber); }
+  .badge.bad { border-color:var(--red); color:var(--red); }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .chip { appearance:none; font:inherit; font-size:9px; letter-spacing:1px; color:var(--dim); background:none;
+          border:1px solid var(--line); border-radius:99px; padding:4px 10px; cursor:pointer; }
+  .chip[aria-pressed=true] { background:var(--ink); border-color:var(--ink); color:var(--panel); }
+  .opp { border-top:1px dashed var(--line); padding:14px 0 12px; }
+  .opp:first-child { border-top:0; padding-top:4px; }
+  .opp-head { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+  .cls { font-size:9px; font-weight:600; letter-spacing:1.2px; border-radius:4px; padding:3px 7px; color:var(--panel); background:var(--dim); }
+  .cls-A { background:var(--green); } .cls-B { background:#5C8F6E; } .cls-C { background:var(--dim); } .cls-D { background:var(--amber); }
+  .opp-body { display:grid; grid-template-columns:72px 1fr; gap:12px; margin-top:10px; }
+  .thumb { width:72px; height:100px; object-fit:cover; border:1px solid var(--line); border-radius:6px; background:#EBE9E0; }
+  .thumb.none { display:flex; align-items:center; justify-content:center; font-size:8px; color:var(--faint); letter-spacing:1px; }
+  .opp-title { color:var(--ink); font-size:12px; font-weight:600; line-height:1.45; text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:3px; overflow-wrap:anywhere; }
+  .kv { display:grid; grid-template-columns:1fr 1fr; gap:8px 14px; margin-top:10px; }
+  .kv .v { font-size:12px; font-weight:600; margin-top:1px; }
+  .kv .v small { font-size:9px; font-weight:400; color:var(--dim); }
+  .why { font-size:11px; line-height:1.65; color:var(--dim); margin-top:10px; }
+  .why b { font-size:9px; letter-spacing:1.6px; font-weight:500; color:var(--dim); display:block; }
+  .why ul { margin:0; padding-left:14px; }
+  details { margin-top:10px; }
+  summary { font-size:9px; letter-spacing:1.2px; color:var(--dim); cursor:pointer; }
+  .row { display:flex; justify-content:space-between; gap:12px; font-size:11px; line-height:1.9; color:var(--dim); border-bottom:1px dashed var(--line); }
+  .row:last-child { border-bottom:0; }
+  .row a { color:var(--ink); overflow-wrap:anywhere; }
+  .row .r { white-space:nowrap; text-align:right; }
+  .empty { padding:22px 6px; text-align:center; font-size:11px; line-height:1.8; color:var(--dim); }
+  .empty strong { display:block; color:var(--ink); font-size:12px; letter-spacing:1px; margin-bottom:4px; }
+  .wl-cat { margin-top:12px; } .wl-cat:first-child { margin-top:8px; }
+  .tagreq { font-size:8px; letter-spacing:.8px; color:var(--dim); border:1px solid var(--line); border-radius:3px; padding:1px 5px; margin-left:4px; white-space:nowrap; }
+  @media (max-width:480px) { .kv { grid-template-columns:1fr 1fr; gap:8px 10px; } .opp-body { grid-template-columns:56px 1fr; } .thumb { width:56px; height:78px; } }
 </style>
 </head>
 <body>
@@ -32,14 +75,22 @@
   <!-- ── Masthead ─────────────────────────────────────────────── -->
   <div style="display:flex; justify-content:space-between; align-items:center; padding:4px 2px;">
     <div>
-      <div class="lbl">HYBRID-1 · VALUE × QUANT · PAPER</div>
+      <div class="lbl" id="mast-lbl">HYBRID-1 · VALUE × QUANT · PAPER</div>
       <div style="font-size:17px; font-weight:600; letter-spacing:.5px; margin-top:2px;">RESEARCH TERMINAL</div>
     </div>
     <div style="text-align:right;">
-      <span class="badge live">● PAPER · STRICT</span>
+      <span class="badge live" id="mast-badge">● PAPER · STRICT</span>
       <div class="micro" style="margin-top:4px;" id="clock">RUN 2026-07-30 · POST-FED</div>
     </div>
   </div>
+
+  <!-- ── Tabs ─────────────────────────────────────────────────── -->
+  <div class="tabs" role="tablist" aria-label="Desks">
+    <button class="tab" role="tab" id="tabbtn-markets" aria-controls="view-markets" aria-selected="true" data-tab="markets">MARKETS</button>
+    <button class="tab" role="tab" id="tabbtn-cards" aria-controls="view-cards" aria-selected="false" data-tab="cards">CARDS<span class="n" id="cards-tabcount"></span></button>
+  </div>
+
+  <div id="view-markets" role="tabpanel" aria-labelledby="tabbtn-markets">
 
   <!-- ── P&L block (dot-matrix) ───────────────────────────────── -->
   <div class="panel">
@@ -131,6 +182,77 @@
     PAPER TRADING · SIMULATED CAPITAL · NOT FINANCIAL ADVICE<br>
     EVERY NUMBER ON THIS TERMINAL IS REAL PAPER DATA OR LABELED SIMULATION — NO MARKETING MATH
   </div>
+
+  </div><!-- /view-markets -->
+
+  <!-- ── Card desk ────────────────────────────────────────────── -->
+  <div id="view-cards" role="tabpanel" aria-labelledby="tabbtn-cards" hidden>
+
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+        <div>
+          <span class="lbl">QUALIFYING OPPORTUNITIES · PRICED FROM COMPLETED SALES ONLY</span>
+          <div class="doto" id="cd-count" style="font-size:46px; line-height:1.1; margin-top:4px;">—</div>
+          <div class="micro" style="margin-top:4px;" id="cd-badges"></div>
+        </div>
+        <div style="text-align:right;">
+          <div class="lbl">LAST SCAN</div>
+          <div id="cd-lastrun" style="font-size:14px; font-weight:600; margin-top:2px;">—</div>
+          <div class="micro" id="cd-fx"></div>
+        </div>
+      </div>
+      <div id="cd-note" class="micro" style="margin-top:10px; line-height:1.7; color:var(--amber);"></div>
+      <div class="hair"></div>
+      <div class="grid2">
+        <div>
+          <div class="lbl">SOURCES</div>
+          <div id="cd-sources" class="micro" style="margin-top:3px; line-height:1.7;"></div>
+        </div>
+        <div>
+          <div class="lbl">RULES · ENFORCED IN CODE</div>
+          <div id="cd-rules" class="micro" style="margin-top:3px; line-height:1.7;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="cd-alerts-panel" hidden>
+      <span class="lbl">◆ ALERTS · SINCE LAST SCAN</span>
+      <div id="cd-alerts" style="margin-top:8px;"></div>
+    </div>
+
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:baseline; gap:10px;">
+        <span class="lbl">◆ RANKED REPORT · EVERY LISTING RE-CHECKED LIVE BEFORE PUBLISHING</span>
+        <span class="micro" id="cd-shown"></span>
+      </div>
+      <div class="chips" id="cd-chips"></div>
+      <div id="cd-opps" style="margin-top:10px;"></div>
+    </div>
+
+    <div class="panel" id="cd-queue-panel" hidden>
+      <span class="lbl">◆ NEEDS COMPS · MATCHED LISTINGS WITH NO VERIFIED SALES YET</span>
+      <div class="micro" style="margin-top:2px;">NOT RECOMMENDATIONS. A LISTING IS ONLY PRICED AFTER 3+ COMPLETED SALES OF THE SAME CARD ARE ON FILE.</div>
+      <div id="cd-queue" style="margin-top:8px;"></div>
+    </div>
+
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:baseline;">
+        <span class="lbl">◆ WATCHLIST</span>
+        <span class="micro" id="cd-wlmeta"></span>
+      </div>
+      <div id="cd-watchlist"></div>
+    </div>
+
+    <div class="panel">
+      <span class="lbl">◆ COST ASSUMPTIONS · BUYER IN SINGAPORE VIA FORWARDER</span>
+      <div id="cd-assume" style="margin-top:8px; font-size:11px; line-height:1.9; color:var(--dim);"></div>
+    </div>
+
+    <div class="micro" style="text-align:center; margin-top:20px; line-height:1.9;">
+      RESEARCH AND MONITORING ONLY · THIS DESK NEVER BUYS, BIDS, MAKES OFFERS OR CONTACTS SELLERS<br>
+      FAIR VALUES ARE ESTIMATES FROM PAST SALES · NOTHING HERE GUARANTEES APPRECIATION · NOT FINANCIAL ADVICE
+    </div>
+  </div><!-- /view-cards -->
 </div>
 
 <script>
@@ -394,6 +516,169 @@ function start(){
 }
 document.getElementById("wr").addEventListener("input", start);
 start();
+
+// ── Tabs ─────────────────────────────────────────────────────────
+const MAST = {
+  markets: { lbl: document.getElementById("mast-lbl").textContent, badge: document.getElementById("mast-badge").textContent,
+             clock: document.getElementById("clock").textContent },
+  cards:   { lbl: "CARD DESK · F1 · FOOTBALL · DISNEY · MARVEL", badge: "● RESEARCH ONLY · NO AUTO-BUY", clock: "" },
+};
+function showTab(name) {
+  if (!MAST[name]) name = "markets";
+  for (const t of ["markets", "cards"]) {
+    document.getElementById("view-" + t).hidden = t !== name;
+    document.getElementById("tabbtn-" + t).setAttribute("aria-selected", String(t === name));
+  }
+  document.getElementById("mast-lbl").textContent = MAST[name].lbl;
+  document.getElementById("mast-badge").textContent = MAST[name].badge;
+  document.getElementById("clock").textContent = MAST[name].clock;
+  if (location.hash.slice(1) !== name) history.replaceState(null, "", name === "markets" ? location.pathname + location.search : "#" + name);
+}
+document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab)));
+window.addEventListener("hashchange", () => showTab(location.hash.slice(1)));
+
+// ── Card desk (reads cards.json written by cards/agent.py) ───────
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+const safeUrl = u => /^https:\/\//i.test(u || "") ? esc(u) : "";
+const num = (n, d = 0) => Number(n).toLocaleString(undefined, { minimumFractionDigits: d, maximumFractionDigits: d });
+const usd = n => n == null ? "—" : "US$" + num(n);
+const sgd = n => n == null ? "S$ —" : "S$" + num(n);
+const both = m => m ? `${usd(m.usd)} <small>· ${sgd(m.sgd)}</small>` : "—";
+const REQ = { auto: "AUTO", patch_auto: "PATCH AUTO", rookie: "ROOKIE", certified_auto: "CERTIFIED AUTO" };
+const CLS = { A: "STRONG BUY", B: "GOOD BUY", C: "FAIR BUY", D: "AUCTION WATCH" };
+let CARDS = null, cdFilter = "ALL";
+
+function ago(iso) {
+  const h = (Date.now() - new Date(iso).getTime()) / 36e5;
+  return h < 1 ? Math.max(1, Math.round(h * 60)) + "m ago" : h < 48 ? Math.round(h) + "h ago" : Math.round(h / 24) + "d ago";
+}
+function countdown(iso) {
+  const ms = new Date(iso).getTime() - Date.now();
+  if (!(ms > 0)) return "ENDED";
+  const m = Math.floor(ms / 6e4), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60);
+  return "ENDS IN " + (d ? d + "d " : "") + h + "h " + (m % 60) + "m";
+}
+function tickCountdowns() {
+  document.querySelectorAll("[data-end]").forEach(el => { el.textContent = countdown(el.dataset.end); });
+}
+
+function oppHtml(o) {
+  const c = o.card || {}, url = safeUrl(o.url), img = safeUrl(o.image), auction = o.format === "auction";
+  const facts = [o.target_name, o.category, c.grade_bucket, c.serial, c.auto_type, c.redemption ? "REDEMPTION" : null,
+                 c.provenance].filter(Boolean).map(esc).join(" · ").toUpperCase();
+  const verified = o.verified_at ? `VERIFIED LIVE ${esc(ago(o.verified_at)).toUpperCase()}` : "NOT RE-VERIFIED";
+  const kv = (k, v) => `<div><div class="lbl">${k}</div><div class="v">${v}</div></div>`;
+  const profit = o.est_profit?.usd;
+  const rows = [
+    kv(auction ? "CURRENT BID · NOT FINAL" : "PRICE", `${esc(o.price.currency)} ${num(o.price.amount)} <small>· ${sgd(o.price.sgd)}</small>`),
+    kv("FAIR MARKET VALUE", `${both(o.fmv)}`),
+    kv(auction ? "MAX BID" : "MAX OFFER", both(o.max_price)),
+    auction ? kv("AUCTION", `<span data-end="${esc(o.end_time)}">${countdown(o.end_time)}</span>${o.bids != null ? ` <small>· ${esc(o.bids)} BIDS</small>` : ""}`)
+            : kv("DISCOUNT", `<span style="color:${o.discount_pct >= 10 ? "var(--green)" : "var(--ink)"}">${num(Math.abs(o.discount_pct), 0)}% ${o.discount_pct >= 0 ? "BELOW" : "ABOVE"}</span> <small>· ALL-IN ${sgd(o.all_in_cost?.sgd)}</small>`),
+    auction ? kv("PROFIT AT MAX BID", "<small>DEPENDS ON THE HAMMER PRICE</small>")
+            : kv("EST. NET PROFIT", `<span style="color:${profit >= 0 ? "var(--green)" : "var(--red)"}">${profit >= 0 ? "+" : "−"}${usd(Math.abs(profit))}</span> <small>· ${sgd(o.est_profit?.sgd == null ? null : Math.abs(o.est_profit.sgd))}</small>`),
+    kv("APPRECIATION · CONFIDENCE", `${esc(o.appreciation?.level || "—").toUpperCase()} <small>· ${esc(o.confidence).toUpperCase()} CONFIDENCE</small>`),
+  ].join("");
+  const comps = (o.comps || []).map(s => `<div class="row"><span>${esc(s.date)} · ${safeUrl(s.url) ? `<a href="${safeUrl(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.source || "sale")}</a>` : esc(s.source)}${s.note ? " · " + esc(s.note) : ""}</span><span class="r">${esc(s.currency)} ${num(s.price)}</span></div>`).join("");
+  const cat = (o.appreciation?.catalysts || []).map(esc).join("; ");
+  return `<div class="opp">
+    <div class="opp-head">
+      <span class="cls cls-${esc(o.class)}">${esc(o.class)} · ${CLS[o.class] || ""}</span>
+      <span class="badge">${esc(o.marketplace).toUpperCase()}</span>
+      ${o.new ? `<span class="badge live">NEW</span>` : ""}${o.price_drop ? `<span class="badge live">PRICE CUT</span>` : ""}
+      ${o.fmv?.proxy ? `<span class="badge warn">PROXY COMPS</span>` : ""}
+      <span class="micro" style="margin-left:auto;">#${esc(o.rank)} · ${verified}</span>
+    </div>
+    <div class="opp-body">
+      ${img ? `<img class="thumb" src="${img}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='&lt;div class=&quot;thumb none&quot;&gt;NO PHOTO&lt;/div&gt;'">` : `<div class="thumb none">NO PHOTO</div>`}
+      <div>
+        ${url ? `<a class="opp-title" href="${url}" target="_blank" rel="noopener noreferrer">${esc(o.title)}</a>` : `<span class="opp-title">${esc(o.title)}</span>`}
+        <div class="micro" style="margin-top:4px;">${facts} · ITEM ${esc(o.item_id)}</div>
+        <div class="kv">${rows}</div>
+      </div>
+    </div>
+    <div class="why"><b>INVESTMENT RATIONALE</b>${esc(o.rationale)}${cat ? ` Catalysts (${esc(o.appreciation.basis)}): ${cat}.` : ""}</div>
+    ${(o.risks || []).length ? `<div class="why"><b>RISKS</b><ul>${o.risks.map(r => `<li>${esc(r)}</li>`).join("")}</ul></div>` : ""}
+    <details><summary>COMPARABLE SALES (${(o.comps || []).length}) · ${o.fmv.window_days}D · MEDIAN ${usd(o.fmv.median_usd)} · RANGE ${usd(o.fmv.low_usd)}–${num(o.fmv.high_usd)} · TREND ${esc(o.fmv.trend).toUpperCase()}</summary>
+      <div style="margin-top:6px;">${comps}</div></details>
+  </div>`;
+}
+
+function renderOpps() {
+  const C = CARDS, all = C.opportunities || [];
+  const cats = [...new Set((C.watchlist || []).map(w => w.category))];
+  const filters = ["ALL", "A", "B", "C", "D", ...cats];
+  document.getElementById("cd-chips").innerHTML = filters.map(f => {
+    const n = f === "ALL" ? all.length : all.filter(o => o.class === f || o.category === f).length;
+    const label = CLS[f] ? `${f} · ${CLS[f]}` : f.toUpperCase();
+    return `<button class="chip" aria-pressed="${f === cdFilter}" data-f="${esc(f)}">${esc(label)} ${n}</button>`;
+  }).join("");
+  document.querySelectorAll("#cd-chips .chip").forEach(b => b.addEventListener("click", () => { cdFilter = b.dataset.f; renderOpps(); }));
+  const list = cdFilter === "ALL" ? all : all.filter(o => o.class === cdFilter || o.category === cdFilter);
+  document.getElementById("cd-shown").textContent = all.length ? `${list.length} OF ${all.length}` : "";
+  const el = document.getElementById("cd-opps");
+  if (list.length) { el.innerHTML = list.map(oppHtml).join(""); return; }
+  const k = C.counts || {};
+  el.innerHTML = C.status === "awaiting_credentials"
+    ? `<div class="empty"><strong>DESK NOT LIVE YET</strong>No marketplace has been scanned, so there is nothing to recommend.<br>It starts once the eBay API keys are added.</div>`
+    : C.status === "error"
+    ? `<div class="empty"><strong>LAST SCAN FAILED</strong>${esc(C.status_note)}</div>`
+    : all.length
+    ? `<div class="empty"><strong>NOTHING IN THIS FILTER</strong>${all.length} opportunit${all.length === 1 ? "y" : "ies"} in other classes.</div>`
+    : `<div class="empty"><strong>NO OPPORTUNITIES QUALIFY TODAY</strong>${num(k.matched || 0)} matching listings checked, ${num(k.priced || 0)} could be priced against completed sales, none met the thresholds.<br>Nothing is recommended rather than something overpriced.</div>`;
+}
+
+function renderCards() {
+  const C = CARDS, k = C.counts || {}, a = C.assumptions || {};
+  const n = (C.opportunities || []).length;
+  document.getElementById("cd-count").textContent = C.status === "ok" ? n : "—";
+  document.getElementById("cards-tabcount").textContent = C.status === "ok" && n ? n : "";
+  document.getElementById("cd-badges").innerHTML = ["A", "B", "C", "D"].map(x => `<span class="badge">${k[x] || 0} ${CLS[x]}</span>`).join("");
+  const stale = C.last_run && (Date.now() - new Date(C.last_run).getTime()) > 26 * 36e5;
+  const lr = document.getElementById("cd-lastrun");
+  lr.textContent = C.status === "awaiting_credentials" ? "NEVER" : C.last_run ? ago(C.last_run).toUpperCase() + (stale ? " · STALE" : "") : "—";
+  lr.style.color = stale || C.status === "error" ? "var(--red)" : "var(--ink)";
+  document.getElementById("cd-fx").textContent = C.fx ? `USD/SGD ${Number(C.fx.USD_SGD).toFixed(4)} · ${C.fx.date || ""}` : "USD/SGD NOT FETCHED YET";
+  MAST.cards.clock = C.status === "awaiting_credentials" ? "AWAITING FIRST SCAN" : C.last_run ? "SCAN " + C.last_run.slice(0, 16).replace("T", " ") + " UTC" : "";
+  if (!document.getElementById("view-cards").hidden) document.getElementById("clock").textContent = MAST.cards.clock;
+  document.getElementById("cd-note").textContent = C.status === "ok" ? "" : (C.status_note || "").toUpperCase();
+  const st = { ok: "LIVE", no_credentials: "NO API KEYS", error: "ERROR", not_automated: "MANUAL ONLY" };
+  document.getElementById("cd-sources").innerHTML = (C.sources || []).map(s =>
+    `<span style="color:${s.status === "ok" ? "var(--green)" : s.status === "error" ? "var(--red)" : "var(--amber)"};">●</span> ${esc(s.name).toUpperCase()} · ${st[s.status] || esc(s.status).toUpperCase()}${s.listings ? ` · ${num(s.listings)} LISTINGS` : ""}<br><span style="color:var(--faint);">${esc(s.mode).toUpperCase()}</span>`).join("<br>")
+    + (C.status === "ok" ? `<br>${num(k.scanned || 0)} SCANNED · ${num(k.matched || 0)} MATCHED · ${num(k.priced || 0)} PRICED · ${num(k.failed_recheck || 0)} FAILED RE-CHECK` : "");
+  const cl = a.classes || {}, cp = a.comps || {};
+  document.getElementById("cd-rules").innerHTML =
+    `STRONG BUY ≥${num((cl.strong_buy_discount || 0) * 100)}% BELOW FMV · GOOD BUY ≥${num((cl.good_buy_discount || 0) * 100)}%<br>` +
+    `MIN ${cp.min_exact || 3} COMPLETED SALES · ${cp.primary_window_days || 90}D, THEN ${cp.extended_window_days || 180}D<br>` +
+    `AUCTIONS ≤${cl.auction_window_hours || 48}H · BID IS NEVER THE PRICE<br>ASKING PRICES ARE NOT COMPS · NO AUTO-BUY`;
+
+  const al = C.alerts || [];
+  document.getElementById("cd-alerts-panel").hidden = !al.length;
+  const AT = { undervalued: "UNDERVALUED", price_drop: "PRICE CUT", auction_closing: "CLOSING", rare_entry: "RARE", comps_rising: "COMPS UP", target_price: "TARGET HIT" };
+  document.getElementById("cd-alerts").innerHTML = al.map(x => `<div class="row"><span><span class="tagreq" style="margin:0 6px 0 0;">${AT[x.type] || esc(x.type).toUpperCase()}</span>${safeUrl(x.url) ? `<a href="${safeUrl(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.text)}</a>` : esc(x.text)}</span></div>`).join("");
+
+  renderOpps();
+
+  const q = C.needs_comps || [];
+  document.getElementById("cd-queue-panel").hidden = !q.length;
+  document.getElementById("cd-queue").innerHTML = q.map(x => `<div class="row"><span>${x.new ? `<span class="tagreq" style="margin:0 6px 0 0;">NEW</span>` : ""}${safeUrl(x.url) ? `<a href="${safeUrl(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a>` : esc(x.title)}<br><span class="micro">${esc(x.target_name).toUpperCase()} · ${esc(x.grade)}${x.serial ? " · " + esc(x.serial) : ""} · ${esc(x.marketplace).toUpperCase()}${x.format === "auction" && x.end_time ? ` · <span data-end="${esc(x.end_time)}">${countdown(x.end_time)}</span>` : ""}</span></span><span class="r">${esc(x.price.currency)} ${num(x.price.amount)}<br><span class="micro">${sgd(x.price.sgd)}</span></span></div>`).join("");
+
+  const wl = C.watchlist || [], cats = [...new Set(wl.map(w => w.category))];
+  document.getElementById("cd-wlmeta").textContent = `${wl.filter(w => w.enabled).length} TARGETS · ${cats.length} CATEGORIES`;
+  document.getElementById("cd-watchlist").innerHTML = cats.map(cat => `<div class="wl-cat"><div class="lbl">${esc(cat)}</div>` +
+    wl.filter(w => w.category === cat).sort((x, y) => x.priority - y.priority).map(w =>
+      `<div class="row" style="${w.enabled ? "" : "opacity:.45;"}"><span><span style="color:var(--ink); font-weight:600;">${esc(w.name)}</span>${w.requirements.map(r => `<span class="tagreq">${REQ[r] || esc(r).toUpperCase()}</span>`).join("")}${w.enabled ? "" : `<span class="tagreq">PAUSED</span>`}${w.note ? `<br><span class="micro">${esc(w.note)}</span>` : ""}</span><span class="r micro">${C.status === "ok" ? `${num(w.live)} LIVE · ${num(w.profiles)} PRICED CARD${w.profiles === 1 ? "" : "S"}` : `P${esc(w.priority)}`}${w.target_price_usd ? `<br>TARGET ${usd(w.target_price_usd)}` : ""}</span></div>`).join("") + `</div>`).join("");
+
+  document.getElementById("cd-assume").innerHTML = (a.notes || []).map(t => `<div>· ${esc(t)}</div>`).join("") +
+    `<div class="micro" style="margin-top:8px;">EVERY FIGURE ABOVE IS AN ASSUMPTION SET IN cards/config.json · PRICES SHOWN IN ORIGINAL CURRENCY AND SGD</div>`;
+  tickCountdowns();
+}
+
+fetch("./cards.json", { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject())
+  .then(d => { CARDS = d; renderCards(); })
+  .catch(() => { document.getElementById("cd-opps").innerHTML = `<div class="empty"><strong>CARD DESK DATA UNAVAILABLE</strong>cards.json could not be loaded.</div>`; });
+setInterval(tickCountdowns, 30000);
+showTab(location.hash.slice(1) || "markets");
 </script>
 </body>
 </html>

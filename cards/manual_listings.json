@@ -1,0 +1,4 @@
+{
+  "_help": "Listings found by the analyst pass on marketplaces with no API (e.g. Fanatics Collect). Each needs marketplace, item_id, url, title, target (watchlist id), price, currency, format (fixed|auction), end_time (auctions, ISO UTC) and verified_at (ISO UTC). Entries verified more than 24 hours ago are dropped as stale.",
+  "listings": []
+}

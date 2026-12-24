@@ -1,0 +1,24 @@
+{
+  "_help": "Cost and valuation assumptions. Every figure here is shown on the dashboard. Change them here, not in code.",
+  "buyer": { "country": "Singapore", "report_currency": "SGD", "forwarder_shipping": "excluded" },
+  "gst_pct": 0.09,
+  "fx_cost_pct": 0.03,
+  "buyer_premium": { "ebay": 0.0, "fanatics_auction": 0.20, "fanatics_buy_now": 0.0 },
+  "resale": {
+    "venue": "eBay",
+    "final_value_fee_pct": 0.1325,
+    "final_value_fee_pct_above_7500": 0.0235,
+    "international_fee_pct": 0.0165,
+    "per_order_fee_usd": 0.40
+  },
+  "classes": { "strong_buy_discount": 0.25, "good_buy_discount": 0.10, "fair_band_low": -0.05, "auction_window_hours": 48 },
+  "comps": { "min_exact": 3, "primary_window_days": 90, "extended_window_days": 180 },
+  "scan": { "min_price_usd": 10, "newest_limit": 100, "ending_soon_limit": 50, "price_drop_alert_pct": 0.05, "needs_comps_shown": 12 },
+  "notes": [
+    "GST 9% applied to price plus buyer premium and seller's stated shipping, whether collected by the marketplace or at import.",
+    "Currency conversion cost 3% is an assumed card/marketplace FX spread.",
+    "Forwarder shipping, insurance and grading fees are excluded.",
+    "Resale assumes eBay: 13.25% final value fee (2.35% on the portion above US$7,500), an assumed 1.65% international fee and US$0.40 per order.",
+    "Fanatics Collect auctions carry a 20% buyer's premium; Buy Now carries none."
+  ]
+}
