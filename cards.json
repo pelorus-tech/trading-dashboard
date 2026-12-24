@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "last_run": "2026-12-24T08:49:02Z",
+ "last_run": "2026-12-24T08:49:19Z",
  "status": "awaiting_credentials",
  "status_note": "No marketplace has been searched yet, so nothing has been scanned. No recommendations exist until the first search.",
  "sources": [
@@ -19,7 +19,11 @@
    "listings": 0
   }
  ],
- "fx": null,
+ "fx": {
+  "USD_SGD": 1.3012,
+  "source": "frankfurter.dev (ECB reference rates)",
+  "date": "2026-12-23"
+ },
  "assumptions": {
   "gst_pct": 0.09,
   "fx_cost_pct": 0.03,
