@@ -225,7 +225,7 @@
       "note": "Not an operating business \u2014 value framework doesn't apply (quant signals only); Mixed trend (MAs crossed); Strong 12-1 momentum +99%"
     },
     "BTC-USD": {
-      "last_price": 49313.0,
+      "last_price": 49801.3516,
       "conviction": 25.0,
       "note": "Not an operating business \u2014 value framework doesn't apply (quant signals only); Downtrend: price < 50d < 200d MA; Negative momentum -43%"
     },
@@ -325,7 +325,7 @@
       "note": "Excellent ROE 35% (moat signal); Conservative debt (D/E 0.07); Strong margins 38%"
     }
   },
-  "run_date": "2026-12-25 20:38 UTC",
+  "run_date": "2026-12-26 00:30 UTC",
   "equity_curve": [
     {
       "d": "2026-07-31",
@@ -1066,17 +1066,18 @@
       "d": "2026-12-25",
       "eq": 906.01,
       "spy": 740.23
+    },
+    {
+      "d": "2026-12-26",
+      "eq": 884.96,
+      "spy": 740.23
     }
   ],
   "peak_equity": 1153.87,
   "exposure": {
-    "tech": 0.2316
+    "tech": 0.2133
   },
-  "drawdown": 0.2148,
-  "discovered": {
-    "PBR-A": "Screened: ROE 30%, P/E 3.5, D/E 0.72",
-    "GAP": "Screened: ROE 34%, P/E 5.4, D/E 1.37",
-    "BBD": "Screened: ROE 14%, P/E 5.6, D/E n/a"
-  },
-  "last_run": "2026-12-25T20:38:00.554178+00:00"
+  "drawdown": 0.233,
+  "discovered": {},
+  "last_run": "2026-12-26T00:30:43.249905+00:00"
 }
