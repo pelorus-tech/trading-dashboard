@@ -190,57 +190,57 @@
   ],
   "watchlist": {
     "AAPL": {
-      "last_price": 340.98,
+      "last_price": 339.7704,
       "conviction": 59.0,
       "note": "Excellent ROE 142% (moat signal); Moderate debt (D/E 0.84); Strong margins 28%"
     },
     "MSFT": {
-      "last_price": 464.46,
+      "last_price": 463.78,
       "conviction": 51.0,
       "note": "Excellent ROE 34% (moat signal); Conservative debt (D/E 0.28); Strong margins 41%"
     },
     "NVDA": {
-      "last_price": 137.48,
+      "last_price": 137.45,
       "conviction": 44.2,
       "note": "Excellent ROE 117% (moat signal); Conservative debt (D/E 0.15); Strong margins 63%"
     },
     "XOM": {
-      "last_price": 162.23,
-      "conviction": 69.9,
+      "last_price": 161.845,
+      "conviction": 70.0,
       "note": "Decent ROE 16%; Conservative debt (D/E 0.13); Okay margins 10%"
     },
     "SLV": {
-      "last_price": 36.805,
+      "last_price": 36.5929,
       "conviction": 35.0,
       "note": "Not an operating business \u2014 value framework doesn't apply (quant signals only); Downtrend: price < 50d < 200d MA; Negative momentum -43%"
     },
     "GLD": {
-      "last_price": 324.0062,
+      "last_price": 322.889,
       "conviction": 35.0,
       "note": "Not an operating business \u2014 value framework doesn't apply (quant signals only); Downtrend: price < 50d < 200d MA; Negative momentum -17%"
     },
     "USO": {
-      "last_price": 129.85,
+      "last_price": 129.89,
       "conviction": 65.0,
       "note": "Not an operating business \u2014 value framework doesn't apply (quant signals only); Mixed trend (MAs crossed); Strong 12-1 momentum +106%"
     },
     "BTC-USD": {
-      "last_price": 48744.6016,
+      "last_price": 48748.1016,
       "conviction": 25.0,
       "note": "Not an operating business \u2014 value framework doesn't apply (quant signals only); Downtrend: price < 50d < 200d MA; Negative momentum -40%"
     },
     "PBR-A": {
-      "last_price": 14.67,
+      "last_price": 14.6475,
       "conviction": 74.2,
       "note": "Excellent ROE 30% (moat signal); Moderate debt (D/E 0.72); Strong margins 24%"
     },
     "PBR": {
-      "last_price": 16.5571,
+      "last_price": 16.525,
       "conviction": 74.2,
       "note": "Excellent ROE 30% (moat signal); Moderate debt (D/E 0.72); Strong margins 24%"
     },
     "FIS": {
-      "last_price": 24.515,
+      "last_price": 24.4695,
       "conviction": 59.7,
       "note": "Excellent ROE 23% (moat signal); High leverage (D/E 1.28) \u2014 Buffett red flag; Strong margins 27%"
     },
@@ -325,7 +325,7 @@
       "note": "Excellent ROE 35% (moat signal); Conservative debt (D/E 0.07); Strong margins 38%"
     }
   },
-  "run_date": "2026-12-30 15:38 UTC",
+  "run_date": "2026-12-30 16:14 UTC",
   "equity_curve": [
     {
       "d": "2026-07-31",
@@ -1089,19 +1089,19 @@
     },
     {
       "d": "2026-12-30",
-      "eq": 903.16,
-      "spy": 733.71
+      "eq": 902.43,
+      "spy": 732.59
     }
   ],
   "peak_equity": 1153.87,
   "exposure": {
-    "tech": 0.2292
+    "tech": 0.2285
   },
-  "drawdown": 0.2173,
+  "drawdown": 0.2179,
   "discovered": {
     "PBR-A": "Screened: ROE 30%, P/E 3.5, D/E 0.72",
     "FIS": "Screened: ROE 23%, P/E 3.6, D/E 1.28",
     "PBR": "Screened: ROE 30%, P/E 4.0, D/E 0.72"
   },
-  "last_run": "2026-12-30T15:38:07.474523+00:00"
+  "last_run": "2026-12-30T16:14:03.270754+00:00"
 }
