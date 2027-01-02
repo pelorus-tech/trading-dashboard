@@ -225,7 +225,7 @@
       "note": "Not an operating business \u2014 value framework doesn't apply (quant signals only); Mixed trend (MAs crossed); Strong 12-1 momentum +110%"
     },
     "BTC-USD": {
-      "last_price": 47760.2891,
+      "last_price": 46887.4414,
       "conviction": 25.0,
       "note": "Not an operating business \u2014 value framework doesn't apply (quant signals only); Downtrend: price < 50d < 200d MA; Negative momentum -39%"
     },
@@ -325,7 +325,7 @@
       "note": "Excellent ROE 35% (moat signal); Conservative debt (D/E 0.07); Strong margins 38%"
     }
   },
-  "run_date": "2027-01-01 22:10 UTC",
+  "run_date": "2027-01-02 05:54 UTC",
   "equity_curve": [
     {
       "d": "2026-07-31",
@@ -1101,6 +1101,11 @@
       "d": "2027-01-01",
       "eq": 884.96,
       "spy": 723.41
+    },
+    {
+      "d": "2027-01-02",
+      "eq": 884.96,
+      "spy": 723.41
     }
   ],
   "peak_equity": 1153.87,
@@ -1109,5 +1114,5 @@
   },
   "drawdown": 0.233,
   "discovered": {},
-  "last_run": "2027-01-01T22:10:46.388029+00:00"
+  "last_run": "2027-01-02T05:54:25.000247+00:00"
 }
